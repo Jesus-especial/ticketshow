@@ -4,6 +4,10 @@
   <meta charset="utf-8">
   <title>Líderes en venta de boletos para conciertos, teatro y más | TicketShow Ecuador</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Etiquetas para que al añadir a inicio funcione como app real -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -474,7 +478,7 @@
     /* ================= FOOTER ================= */
     .top-footer {
       background: #1f1f1f;
-      padding: 36px 20px 26px 20px;
+      padding: 36px 20px 96px 20px;
       border-top: 8px solid #4e4e4e;
       color: #e1e1e1;
     }
@@ -553,9 +557,14 @@
     /* ================= BOTÓN FLOTANTE DE CHAT ================= */
     .chat-container {
       position: fixed;
-      right: 22px;
-      bottom: 20px;
-      z-index: 99999;
+      right: 16px;
+      bottom: 84px;
+      z-index: 9998;
+      transition: bottom 0.35s cubic-bezier(.25,.8,.25,1);
+    }
+
+    .chat-container.compact-chat {
+      bottom: 66px;
     }
 
     .chat-fab {
@@ -572,6 +581,163 @@
       color: #ffffff;
     }
 
+    /* ================= CONTENEDOR PRINCIPAL BARRA SAFARI ================= */
+    .ios-safari-bar {
+      position: fixed;
+      z-index: 9999;
+      bottom: 26px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 32px);
+      max-width: 400px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition:
+        width 0.35s cubic-bezier(.25,.8,.25,1),
+        height 0.35s cubic-bezier(.25,.8,.25,1),
+        bottom 0.35s cubic-bezier(.25,.8,.25,1);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+    }
+
+    /* EFECTO CRISTAL */
+    .ios-glass {
+      background: rgba(245, 245, 247, 0.78);
+      backdrop-filter: blur(22px) saturate(180%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      box-shadow:
+        0 3px 12px rgba(0, 0, 0, 0.10),
+        inset 0 0.5px 0 rgba(255, 255, 255, 0.8);
+    }
+
+    /* BOTONES CIRCULARES */
+    .ios-circle-btn {
+      width: 48px;
+      min-width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      transition: all 0.35s cubic-bezier(.25,.8,.25,1);
+      overflow: hidden;
+    }
+
+    /* PÍLDORA CENTRAL */
+    .ios-url-pill {
+      flex: 1;
+      min-width: 0;
+      height: 48px;
+      border-radius: 24px;
+      padding: 0 15px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.35s cubic-bezier(.25,.8,.25,1);
+    }
+
+    /* ICONOS DE LA PÍLDORA */
+    .ios-pill-icon {
+      width: 19px;
+      height: 19px;
+      min-width: 19px;
+      flex-shrink: 0;
+      transition: all 0.35s cubic-bezier(.25,.8,.25,1);
+    }
+
+    /* TEXTO DEL DOMINIO */
+    .ios-domain-text {
+      font-size: 15px;
+      font-weight: 600;
+      color: #1c1c1e;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      text-align: center;
+      flex: 1;
+      transition: all 0.35s cubic-bezier(.25,.8,.25,1);
+    }
+
+    /* BARRA DE RECARGA */
+    .ios-reload-bar {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0%;
+      height: 3px;
+      border-radius: 3px;
+      background: #007aff;
+      opacity: 0;
+      transition: width 0.25s ease, opacity 0.2s ease;
+    }
+
+    /* ESTADO COMPACTO */
+    .ios-safari-bar.compact {
+      width: 220px;
+      height: 36px;
+      bottom: 20px;
+    }
+
+    .ios-safari-bar.compact .ios-circle-btn {
+      width: 0;
+      min-width: 0;
+      height: 36px;
+      opacity: 0;
+      border-width: 0;
+    }
+
+    .ios-safari-bar.compact .ios-url-pill {
+      height: 36px;
+      border-radius: 18px;
+      padding: 0 18px;
+      gap: 0;
+    }
+
+    .ios-safari-bar.compact .ios-pill-icon {
+      width: 0;
+      min-width: 0;
+      opacity: 0;
+    }
+
+    .ios-safari-bar.compact .ios-domain-text {
+      font-size: 13px;
+    }
+
+    /* ANIMACIÓN DE RECARGA */
+    @keyframes iosReloadSpin {
+      to { transform: rotate(360deg); }
+    }
+
+    #iosReloadBtn.spinning {
+      animation: iosReloadSpin 0.8s linear infinite;
+      transform-origin: center;
+    }
+
+    /* AJUSTES PARA PANTALLAS PEQUEÑAS */
+    @media (max-width: 380px) {
+      .ios-safari-bar {
+        width: calc(100% - 24px);
+        gap: 7px;
+      }
+
+      .ios-circle-btn {
+        width: 45px;
+        min-width: 45px;
+        height: 45px;
+      }
+
+      .ios-url-pill {
+        height: 45px;
+        padding: 0 12px;
+      }
+    }
+
     /* ================= RESPONSIVE MÓVIL ================= */
     @media (max-width: 768px) {
       .top-header-bg {
@@ -579,7 +745,7 @@
       }
 
       .main-header {
-        padding: 6px 15px 14px 15px;
+        padding: 8px 15px 14px 15px;
       }
 
       .navbar-toggle {
@@ -1074,7 +1240,7 @@
   </div>
 
   <!-- BOTÓN FLOTANTE DE CHAT -->
-  <div class="chat-container">
+  <div class="chat-container" id="chatContainer">
     <button type="button" class="chat-fab" aria-label="Chat de soporte">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
@@ -1082,6 +1248,104 @@
         <line x1="8" y1="13" x2="13" y2="13"></line>
       </svg>
     </button>
+  </div>
+
+  <!-- BARRA SAFARI -->
+  <div class="ios-safari-bar" id="iosSafariBar">
+
+    <!-- BOTÓN ATRÁS -->
+    <div class="ios-circle-btn ios-glass"
+         onclick="history.back()"
+         aria-label="Atrás">
+
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+        <path d="M14.5 5.5L8 12L14.5 18.5"
+              stroke="#1C1C1E"
+              stroke-width="2.1"
+              stroke-linecap="round"
+              stroke-linejoin="round"/>
+      </svg>
+
+    </div>
+
+    <!-- BARRA DE DIRECCIÓN -->
+    <div class="ios-url-pill ios-glass" id="iosUrlPill">
+
+      <!-- ICONO DE MENÚ -->
+      <svg class="ios-pill-icon"
+           width="19"
+           height="19"
+           viewBox="0 0 24 24"
+           fill="none">
+
+        <line x1="4" y1="7.5" x2="20" y2="7.5"
+              stroke="#1C1C1E"
+              stroke-width="2"
+              stroke-linecap="round"/>
+
+        <line x1="4" y1="12" x2="17" y2="12"
+              stroke="#1C1C1E"
+              stroke-width="2"
+              stroke-linecap="round"/>
+
+        <line x1="4" y1="16.5" x2="13.5" y2="16.5"
+              stroke="#1C1C1E"
+              stroke-width="2"
+              stroke-linecap="round"/>
+
+      </svg>
+
+      <!-- DOMINIO -->
+      <span class="ios-domain-text">esunaprueba.com</span>
+
+      <!-- ICONO RECARGAR -->
+      <svg class="ios-pill-icon"
+           id="iosReloadBtn"
+           width="19"
+           height="19"
+           viewBox="0 0 24 24"
+           fill="none"
+           style="cursor:pointer;">
+
+        <path d="M18.36 6.64A8 8 0 1 0 19.9 13.5"
+              stroke="#1C1C1E"
+              stroke-width="2"
+              stroke-linecap="round"/>
+
+        <path d="M19 3.5V7.5H15"
+              stroke="#1C1C1E"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"/>
+
+      </svg>
+
+      <!-- INDICADOR DE RECARGA -->
+      <div class="ios-reload-bar" id="iosReloadBar"></div>
+
+    </div>
+
+    <!-- BOTÓN PESTAÑAS -->
+    <div class="ios-circle-btn ios-glass" aria-label="Pestañas">
+
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+
+        <path d="M6.5 15.5H5.5C4.39543 15.5 3.5 14.6046 3.5 13.5V5.5C3.5 4.39543 4.39543 3.5 5.5 3.5H13.5C14.6046 3.5 15.5 4.39543 15.5 5.5V6.5"
+              stroke="#1C1C1E"
+              stroke-width="1.9"
+              stroke-linecap="round"/>
+
+        <rect x="8.5" y="8.5"
+              width="12"
+              height="12"
+              rx="2.3"
+              stroke="#1C1C1E"
+              stroke-width="1.9"/>
+
+      </svg>
+
+    </div>
+
   </div>
 
   <script>
@@ -1157,6 +1421,54 @@
         resizeSnow();
         createFlakes();
       });
+    })();
+
+    (function () {
+      const bar = document.getElementById('iosSafariBar');
+      const reloadBtn = document.getElementById('iosReloadBtn');
+      const reloadBar = document.getElementById('iosReloadBar');
+      const chatContainer = document.getElementById('chatContainer');
+
+      if (!bar) return;
+
+      /* CONTRACCIÓN AL DESPLAZARSE */
+      let ticking = false;
+
+      function updateSafariBar() {
+        const scrollY = window.scrollY || document.documentElement.scrollTop;
+
+        if (scrollY > 35) {
+          bar.classList.add('compact');
+          if (chatContainer) chatContainer.classList.add('compact-chat');
+        } else {
+          bar.classList.remove('compact');
+          if (chatContainer) chatContainer.classList.remove('compact-chat');
+        }
+
+        ticking = false;
+      }
+
+      window.addEventListener('scroll', function () {
+        if (!ticking) {
+          window.requestAnimationFrame(updateSafariBar);
+          ticking = true;
+        }
+      }, { passive: true });
+
+      updateSafariBar();
+
+      /* ANIMACIÓN DE RECARGA */
+      if (reloadBtn) {
+        reloadBtn.addEventListener('click', function () {
+          reloadBtn.classList.add('spinning');
+          reloadBar.style.opacity = '1';
+          reloadBar.style.width = '100%';
+
+          setTimeout(function () {
+            window.location.reload();
+          }, 350);
+        });
+      }
     })();
 
     // Menú móvil y dropdown usuario
