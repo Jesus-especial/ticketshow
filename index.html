@@ -32,6 +32,69 @@
       text-decoration: none;
     }
 
+    /* ================= LOADER DE BÚSQUEDA ================= */
+    .spinner-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.4);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999999;
+    }
+
+    .ticket-spinner {
+      position: relative;
+      width: 100px;
+      height: 100px;
+    }
+
+    .ticket-spinner .arcs {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      animation: rotate-arcs 1.4s linear infinite;
+    }
+
+    .ticket-spinner .arcs circle {
+      fill: none;
+      stroke: #5c3870;
+      stroke-width: 7;
+      stroke-linecap: butt;
+      stroke-dasharray: 65 54 65 54;
+    }
+
+    .ticket-spinner .center {
+      position: absolute;
+      width: 48%;
+      height: 48%;
+      background: #5c3870;
+      border-radius: 50%;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      animation: pulse-center 0.9s ease-in-out infinite alternate;
+    }
+
+    @keyframes rotate-arcs {
+      from {
+        transform: rotate(0deg);
+      }
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @keyframes pulse-center {
+      0% {
+        transform: translate(-50%, -50%) scale(0.65);
+      }
+      100% {
+        transform: translate(-50%, -50%) scale(1);
+      }
+    }
+
     /* ================= CABECERA CON NIEVE ================= */
     .header_fijo {
       position: relative;
@@ -215,10 +278,11 @@
 
     .hc-title {
       color: #683572;
-      font-size: 28px;
+      font-size: 36px;
       font-weight: 600;
+      line-height: 1.15;
       letter-spacing: 0.4px;
-      margin-bottom: 22px;
+      margin-bottom: 24px;
       text-transform: uppercase;
     }
 
@@ -232,14 +296,14 @@
       gap: 4px;
       font-weight: 600;
       font-size: 14px;
-      color: #3f3f3f;
+      color: #000000;
     }
 
     .hc-message p {
       margin-bottom: 0;
-      font-weight: 300;
+      font-weight: 500;
       font-size: 13.5px;
-      color: #484848;
+      color: #000000;
     }
 
     /* Barra de filtros */
@@ -551,6 +615,11 @@
         flex-wrap: wrap;
       }
 
+      .hc-title {
+        font-size: 32px;
+        line-height: 1.12;
+      }
+
       /* Botón BUSCAR siempre debajo de MES en móvil */
       .filter-row {
         flex-direction: column;
@@ -586,7 +655,17 @@
 </head>
 <body>
 
-  <!-- CABECERA CON EFECTO DE NIEVE -->
+  <!-- LOADER DE BÚSQUEDA -->
+  <div id="searchLoader" class="spinner-overlay hidden">
+    <div class="ticket-spinner">
+      <svg class="arcs" viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="36" transform="rotate(-90 50 50)" />
+      </svg>
+      <div class="center"></div>
+    </div>
+  </div>
+
+  <!-- CABECERA CON NIEVE -->
   <app-cabecera _ngcontent-dow-c94="">
     <header id="masthead" class="site-header header-1 header_fijo">
       <canvas id="snowCanvas"></canvas>
@@ -662,14 +741,16 @@
 
   <!-- CONTENIDO PRINCIPAL -->
   <section _ngcontent-rko-c94="" class="hc-container">
-    <div class="content-inner">
-      <h1 _ngcontent-rko-c94="" class="hc-title">HISTORIAL DE RESERVAS</h1>
+    <div id="primary" class="content-inner">
+      <div>
+        <h1 _ngcontent-rko-c94="" class="hc-title">HISTORIAL DE RESERVAS</h1>
 
-      <div _ngcontent-rko-c94="" class="hc-message">
-        Importante:
-        <p _ngcontent-rko-c94="" class="ng-star-inserted">
-          La información que se muestra corresponde a las reservas de eventos próximos a realizarse.
-        </p>
+        <div _ngcontent-rko-c94="" class="hc-message">
+          Importante:
+          <p id="hcMessageText" _ngcontent-rko-c94="" class="ng-star-inserted">
+            La información que se muestra corresponde a las reservas de eventos próximos a realizarse.
+          </p>
+        </div>
       </div>
 
       <form id="filtroHistorialForm">
@@ -683,8 +764,8 @@
               <option value="2023">2023</option>
               <option value="2024">2024</option>
               <option value="2025">2025</option>
-              <option value="2026">2026</option>
-              <option value="2027" selected>2027</option>
+              <option value="2026" selected>2026</option>
+              <option value="2027">2027</option>
             </select>
           </div>
 
@@ -695,7 +776,7 @@
             <select _ngcontent-rko-c88="" id="sel2" class="form-control filter">
               <option value="1">Enero</option>
               <option value="2">Febrero</option>
-              <option value="3" selected>Marzo</option>
+              <option value="3">Marzo</option>
               <option value="4">Abril</option>
               <option value="5">Mayo</option>
               <option value="6">Junio</option>
@@ -704,7 +785,7 @@
               <option value="9">Septiembre</option>
               <option value="10">Octubre</option>
               <option value="11">Noviembre</option>
-              <option value="12">Diciembre</option>
+              <option value="12" selected>Diciembre</option>
             </select>
           </div>
 
@@ -714,13 +795,13 @@
         </div>
       </form>
 
-      <!-- Mensaje sin registros -->
-      <div id="emptyMessage" _ngcontent-rko-c94="" class="hc-empty hidden">
+      <!-- Mensaje sin registros (visible por defecto al iniciar en Diciembre) -->
+      <div id="emptyMessage" _ngcontent-rko-c94="" class="hc-empty">
         No hay registros para mostrar
       </div>
 
-      <!-- Múltiples reservas de Fuerza Regida QUITO -->
-      <div id="reservasList" class="reservas-grid">
+      <!-- Múltiples reservas de Fuerza Regida QUITO (en Noviembre) -->
+      <div id="reservasList" class="reservas-grid hidden">
 
         <!-- Reserva 1 -->
         <div class="reserva-card">
@@ -1090,25 +1171,42 @@
     });
     document.addEventListener('click', () => userDropdown.classList.remove('open'));
 
-    // Filtro Año/Mes
+    // Filtro Año/Mes con Loader y mensaje dinámico en negro
     const filtroHistorialForm = document.getElementById('filtroHistorialForm');
     const sel3 = document.getElementById('sel3');
     const sel2 = document.getElementById('sel2');
     const reservasList = document.getElementById('reservasList');
     const emptyMessage = document.getElementById('emptyMessage');
+    const hcMessageText = document.getElementById('hcMessageText');
+    const searchLoader = document.getElementById('searchLoader');
+    let searchTimeout = null;
+
+    function actualizarMensaje() {
+      hcMessageText.textContent = 'La información que se muestra corresponde a las reservas realizadas en el Mes/Año seleccionado.';
+    }
+
+    sel3.addEventListener('change', actualizarMensaje);
+    sel2.addEventListener('change', actualizarMensaje);
 
     filtroHistorialForm.addEventListener('submit', function (e) {
       e.preventDefault();
-      if (sel3.value === '2027' && sel2.value === '3') {
-        reservasList.classList.remove('hidden');
-        emptyMessage.classList.add('hidden');
-      } else {
-        reservasList.classList.add('hidden');
-        emptyMessage.classList.remove('hidden');
-      }
+      if (searchTimeout) clearTimeout(searchTimeout);
+
+      searchLoader.classList.remove('hidden');
+
+      searchTimeout = setTimeout(() => {
+        searchLoader.classList.add('hidden');
+        actualizarMensaje();
+        if (sel2.value === '11') {
+          reservasList.classList.remove('hidden');
+          emptyMessage.classList.add('hidden');
+        } else {
+          reservasList.classList.add('hidden');
+          emptyMessage.classList.remove('hidden');
+        }
+      }, 650);
     });
   </script>
 
 </body>
 </html>
-```
